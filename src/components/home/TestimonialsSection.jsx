@@ -108,6 +108,7 @@ export const TestimonialsSection = () => {
                     <img
                       src={testimonial.avatarUrl}
                       alt={testimonial.author}
+                      title={testimonial.author}
                       className="w-10 h-10 rounded-full object-cover shadow-md shrink-0 border-2 border-white"
                     />
                   ) : (
@@ -164,6 +165,7 @@ export const TestimonialsSection = () => {
                     <img
                       src={testimonial.avatarUrl}
                       alt={testimonial.author}
+                      title={testimonial.author}
                       className="w-11 h-11 rounded-full object-cover shadow-md shrink-0 border-2 border-white"
                     />
                   ) : (

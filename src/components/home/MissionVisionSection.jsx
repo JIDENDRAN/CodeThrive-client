@@ -47,7 +47,8 @@ export const MissionVisionSection = () => {
             <div className="relative h-24 sm:h-64 overflow-hidden bg-slate-900 shrink-0">
               <img
                 src="/mission-card-banner.webp"
-                alt="Our Mission"
+                alt="CodeThrive Mission"
+                title="CodeThrive Mission"
                 className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-108"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent" />
@@ -118,7 +119,8 @@ export const MissionVisionSection = () => {
             <div className="relative h-24 sm:h-64 overflow-hidden bg-slate-900 shrink-0">
               <img
                 src="/vision-card-banner.webp"
-                alt="Our Vision"
+                alt="Codethrive Vision"
+                title="Codethrive Vision"
                 className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-108"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent" />

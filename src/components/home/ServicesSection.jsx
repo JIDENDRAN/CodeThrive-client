@@ -168,7 +168,8 @@ export const ServicesSection = ({ setActiveTab }) => {
       <div className="absolute inset-0 z-0 pointer-events-none">
         <img
           src="/services-bg.jpg"
-          alt="Skyscraper Executive Office Background"
+          alt=" CodeThrive Skyscraper Executive Office Background"
+          title="CodeThrive Skyscraper Executive Office Background"
           className="w-full h-full object-cover object-center transform scale-102 filter brightness-[1.02] contrast-[1.02]"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-white/65 via-white/30 to-white/70 backdrop-blur-[0.3px]" />
@@ -211,6 +212,7 @@ export const ServicesSection = ({ setActiveTab }) => {
                   <img
                     src={s.image}
                     alt={s.title}
+                    title={s.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     onError={(e) => {
                       (e.target).src = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80';
@@ -311,6 +313,7 @@ export const ServicesSection = ({ setActiveTab }) => {
               <img
                 src={selectedService.image}
                 alt={selectedService.title}
+                title={selectedService.title}
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent pointer-events-none" />

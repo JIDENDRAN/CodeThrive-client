@@ -295,6 +295,7 @@ export const ClientsSection = () => {
                 <img
                   src={c.logo}
                   alt={c.name}
+                  title={c.name}
                   className="h-16 sm:h-22 max-h-full max-w-full object-contain filter drop-shadow-xs group-hover/card:scale-105 transition-transform duration-300"
                   onError={(e) => {
                     (e.target).src = '/logo.png';
@@ -367,6 +368,7 @@ export const ClientsSection = () => {
                   <img
                     src={c.screenshot}
                     alt={`${c.fullName} Website Screenshot`}
+                    title={`${c.fullName} Website Screenshot`}
                     className="w-full h-full object-contain group-hover/img:scale-105 transition-transform duration-500 rounded-md"
                     onError={(e) => {
                       (e.target).src = '/codethrive-hero.png';

@@ -164,7 +164,8 @@ export const Hero = ({ setActiveTab }) => {
                   <div className="w-20 sm:w-24 h-20 sm:h-24 rounded-2xl sm:rounded-[2rem] p-2.5 sm:p-3 flex items-center justify-center shadow-2xl shadow-sky-400/40 border-2 border-white/90 bg-gradient-to-br from-sky-500 via-indigo-600 to-purple-600 transition-transform duration-300 hover:scale-110">
                     <img
                       src="/brand-symbol-transparent.png"
-                      alt="CodeThrive"
+                      alt="CodeThrive symbol"
+                      title="CodeThrive symbol"
                       className="w-full h-full object-contain filter drop-shadow-xl"
                       onError={(e) => { (e.target).src = '/logo.png'; }}
                     />
@@ -327,7 +328,8 @@ export const Hero = ({ setActiveTab }) => {
                 <div className="w-28 h-28 rounded-[2.2rem] p-4 flex items-center justify-center shadow-2xl shadow-sky-400/40 border-2 border-white/90 bg-gradient-to-br from-sky-500 via-indigo-600 to-purple-600 transition-transform duration-300 hover:scale-110">
                   <img
                     src="/brand-symbol-transparent.png"
-                    alt="CodeThrive"
+                    alt="CodeThrive symbol"
+                    title="CodeThrive symbol"
                     className="w-full h-full object-contain filter drop-shadow-xl"
                     onError={(e) => { (e.target).src = '/logo.png'; }}
                   />

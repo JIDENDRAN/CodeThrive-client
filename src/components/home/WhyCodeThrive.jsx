@@ -68,7 +68,9 @@ export const WhyCodeThrive = () => {
       <div className="absolute inset-0 z-0 pointer-events-none">
         <img
           src="/why-codethrive-bg.jpg"
-          alt="Futuristic Tech Glass Atrium Background"
+          alt="CodeThrive Futuristic Tech Glass Atrium Background"
+          title="CodeThrive Futuristic Tech Glass Atrium Background"
+
           className="w-full h-full object-cover object-center filter brightness-[1.02] opacity-70"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-white/80 via-white/50 to-white/85 backdrop-blur-[0.5px]" />
