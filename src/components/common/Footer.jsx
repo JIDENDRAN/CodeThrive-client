@@ -183,7 +183,7 @@ export const Footer = ({ setActiveTab }) => {
                 <div className="w-7 h-7 rounded-lg bg-[#F3D77F]/10 border border-[#F3D77F]/30 flex items-center justify-center shrink-0 text-[#F3D77F] text-xs">
                   ✉
                 </div>
-                <span className="break-all">{COMPANY_INFO.email}</span>
+                <span className="break-all">Email</span>
               </a>
 
               {/* Phone */}
