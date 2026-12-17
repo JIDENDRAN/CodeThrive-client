@@ -26,7 +26,6 @@ export const Navbar = ({ activeTab, setActiveTab }) => {
     { id: 'gallery', label: 'Gallery' },
     { id: 'insights', label: 'Insights' },
     { id: 'contact', label: "Let's Talk" },
-    { id: 'offer', label: '🔥 ₹1K Offer' },
   ];
 
   const handleNavClick = (tab) => {

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
 
 import { Navbar } from './components/common/Navbar';
 import { Footer } from './components/common/Footer';
@@ -25,6 +26,7 @@ import { OfferRegistrationPage } from './components/offer/OfferRegistrationPage'
 import { ScheduleModal } from './components/contact/ScheduleModal';
 import { CookieConsent } from './components/common/CookieConsent';
 import { ThriveBot } from './components/common/ThriveBot';
+import { LoadingScreen } from './components/common/LoadingScreen';
 
 // All valid application routes
 const VALID_TABS = [
@@ -53,6 +55,14 @@ export default function App() {
   const [activeTab, setActiveTab] = useState(getInitialTab);
 
   const [isScheduleOpen, setIsScheduleOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   // Handle browser back and forward navigation
   useEffect(() => {
@@ -117,7 +127,15 @@ export default function App() {
   }, [activeTab]);
 
   return (
+    <MotionConfig reducedMotion="user">
+    <LoadingScreen isLoading={isLoading} onComplete={() => setIsLoading(false)} />
     <div className="min-h-screen bg-transparent text-[#050B14] flex flex-col font-sans selection:bg-sky-600 selection:text-white overflow-x-hidden w-full">
+
+      {/* Top Scroll Progress Indicator */}
+      <motion.div
+        style={{ scaleX: smoothProgress, transformOrigin: '0% 50%' }}
+        className="fixed top-0 left-0 right-0 h-[3px] z-[60] bg-gradient-to-r from-sky-500 via-indigo-500 to-amber-400 pointer-events-none"
+      />
 
       {/* Navbar */}
       <Navbar
@@ -215,5 +233,6 @@ export default function App() {
       <ThriveBot setActiveTab={setActiveTab} />
 
     </div>
+    </MotionConfig>
   );
 }

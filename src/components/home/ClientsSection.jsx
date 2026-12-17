@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { RotateCcw, Maximize2, X, Sparkles } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { RotateCcw, Maximize2, X } from 'lucide-react';
 
 export const ClientsSection = () => {
   const [flippedCards, setFlippedCards] = useState({});
@@ -252,6 +253,115 @@ export const ClientsSection = () => {
       chipBg: 'bg-sky-300 text-sky-950 border-sky-400 font-black',
       titleColor: 'text-[#024466]',
       link: 'https://codethriveinfotech.in'
+    },
+    {
+      id: 'bsel',
+      name: 'BSEL Board',
+      fullName: 'Board of Skills and Educational Learning',
+      tagline: 'Skill & Certification Portal',
+      industry: 'EDTECH',
+      metricPill: '25k+ Learners',
+      impactMetric: '⚡ 25,000+ Certified Students',
+      location: 'India',
+      logo: '/clients/bsel.png',
+      screenshot: '/clients/preview-bsel.jpg',
+      description: 'Digital accreditation, skill assessment, and student certification platform.',
+      bullets: [
+        'Digital Certificate Verification',
+        'Online Skill Assessments',
+        'Institution Partner Portal',
+        'Student Enrollment Engine'
+      ],
+      metrics: '25,000+ certified learners',
+      bg: 'bg-[#DBEAFE]',
+      darkBg: 'bg-[#0F1E3D]',
+      border: 'border-blue-400',
+      boxBg: 'bg-white border-blue-300',
+      chipBg: 'bg-blue-300 text-blue-950 border-blue-400 font-black',
+      titleColor: 'text-[#1E3A8A]',
+      link: 'https://codethriveinfotech.in'
+    },
+    {
+      id: 'maduraibesttravels',
+      name: 'Madurai Best Travels',
+      fullName: 'Madurai Best Travels',
+      tagline: 'Tour & Cab Booking Suite',
+      industry: 'TRAVEL',
+      metricPill: '4.9/5 Rating',
+      impactMetric: '⚡ 5,000+ Trips Completed',
+      location: 'Madurai',
+      logo: '/clients/madurai-best-travels.jpg',
+      screenshot: '/clients/preview-madurai-best.png',
+      description: 'End-to-end cab fleet, tempo traveller, and pilgrimage tour booking portal.',
+      bullets: [
+        'Instant Cab & Tempo Booking',
+        'Custom Tour Itinerary Builder',
+        'WhatsApp & SMS Alerts',
+        'Live Fleet Availability'
+      ],
+      metrics: '5,000+ trips completed',
+      bg: 'bg-[#E0E7FF]',
+      darkBg: 'bg-[#1E1B4B]',
+      border: 'border-indigo-400',
+      boxBg: 'bg-white border-indigo-300',
+      chipBg: 'bg-indigo-300 text-indigo-950 border-indigo-400 font-black',
+      titleColor: 'text-[#312E81]',
+      link: 'https://codethriveinfotech.in'
+    },
+    {
+      id: 'aurablend',
+      name: 'Aura Blend',
+      fullName: 'Aura Blend — Nourishing Nature, Enriching Life',
+      tagline: 'Organic Wellness D2C Store',
+      industry: 'WELLNESS',
+      metricPill: '+160% Growth',
+      impactMetric: '⚡ 8,500+ Monthly Orders',
+      location: 'India',
+      logo: '/clients/aura-blend.png',
+      screenshot: '/clients/aura-blend.png',
+      description: 'Natural wellness & organic product e-commerce storefront with subscription engine.',
+      bullets: [
+        'D2C E-Commerce Storefront',
+        'Subscription & Refill Plans',
+        'Order & Inventory Sync',
+        'Loyalty Rewards System'
+      ],
+      metrics: '8,500+ monthly wellness orders',
+      bg: 'bg-[#DCFCE7]',
+      darkBg: 'bg-[#052E16]',
+      border: 'border-green-400',
+      boxBg: 'bg-white border-green-300',
+      chipBg: 'bg-green-300 text-green-950 border-green-400 font-black',
+      titleColor: 'text-[#14532D]',
+      link: 'https://codethriveinfotech.in'
+    },
+    {
+      id: 'legalscale',
+      name: 'LexScale Legal',
+      fullName: 'LexScale Legal & Case Management',
+      tagline: 'LegalTech Practice Suite',
+      industry: 'LEGALTECH',
+      metricPill: '99.9% Secure',
+      impactMetric: '⚡ 3,000+ Cases Tracked',
+      location: 'Chennai',
+      logo: '/clients/legal-scale.png',
+      logoClass: 'h-12 sm:h-16',
+      screenshot: '/clients/legal-scale.png',
+      description: 'Encrypted legal case tracking, client portal, and automated document workflows.',
+      bullets: [
+        'Encrypted Case Vault',
+        'Hearing & Deadline Alerts',
+        'Client Document Portal',
+        'Automated Billing & Invoices'
+      ],
+      metrics: '3,000+ active legal cases',
+      bg: 'bg-[#FAE8FF]',
+      darkBg: 'bg-[#3B0764]',
+      border: 'border-fuchsia-400',
+      boxBg: 'bg-white border-fuchsia-300',
+      chipBg: 'bg-fuchsia-300 text-fuchsia-950 border-fuchsia-400 font-black',
+      titleColor: 'text-[#701A75]',
+      link: 'https://codethriveinfotech.in'
     }
   ];
 
@@ -296,7 +406,7 @@ export const ClientsSection = () => {
                   src={c.logo}
                   alt={c.name}
                   title={c.name}
-                  className="h-16 sm:h-22 max-h-full max-w-full object-contain filter drop-shadow-xs group-hover/card:scale-105 transition-transform duration-300"
+                  className={`${c.logoClass || 'h-16 sm:h-22'} max-h-full max-w-full object-contain filter drop-shadow-xs group-hover/card:scale-105 transition-transform duration-300`}
                   onError={(e) => {
                     (e.target).src = '/logo.png';
                   }}
@@ -314,8 +424,7 @@ export const ClientsSection = () => {
               </div>
 
               {/* Rich Content Highlights Description */}
-              <div className="bg-white/90 rounded-lg p-1 sm:p-1.5 text-[7.5px] sm:text-[10.5px] text-slate-950 font-bold leading-tight flex items-start gap-0.5 border border-slate-300/80 shadow-2xs">
-                <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-sky-600 shrink-0 mt-0.5" />
+              <div className="bg-white/90 rounded-lg p-1 sm:p-1.5 text-[7.5px] sm:text-[10.5px] text-slate-950 font-bold leading-tight flex items-start border border-slate-300/80 shadow-2xs">
                 <span className="line-clamp-2">{c.description}</span>
               </div>
 
@@ -396,8 +505,7 @@ export const ClientsSection = () => {
               </div>
 
               {/* Rich Key Feature Highlight Badge on Back Side */}
-              <div className="bg-white/90 rounded-lg p-1 text-[7.5px] sm:text-[9px] text-slate-950 font-bold leading-tight flex items-center justify-center gap-1 border border-slate-300/80 shadow-2xs">
-                <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-sky-600 shrink-0" />
+              <div className="bg-white/90 rounded-lg p-1 text-[7.5px] sm:text-[9px] text-slate-950 font-bold leading-tight flex items-center justify-center border border-slate-300/80 shadow-2xs">
                 <span className="truncate">{c.bullets?.[0] || c.description}</span>
               </div>
 
@@ -443,7 +551,13 @@ export const ClientsSection = () => {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
         
         {/* Top Header */}
-        <div className="text-center space-y-2">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center space-y-2"
+        >
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[10px] font-black tracking-widest uppercase border border-slate-200 shadow-xs">
             OUR CLIENTS &amp; PARTNERS
           </div>
@@ -455,7 +569,7 @@ export const ClientsSection = () => {
           <p className="text-slate-600 text-xs sm:text-base font-semibold max-w-2xl mx-auto leading-relaxed">
             Empowering ambitious startups and market leaders with scalable custom software, high-performance web applications, and enterprise digital solutions.
           </p>
-        </div>
+        </motion.div>
 
         {/* Continuous Left-to-Right Infinite Marquee Carousel */}
         <div className="relative w-full overflow-hidden py-4 group/marquee">
@@ -479,12 +593,21 @@ export const ClientsSection = () => {
       </div>
 
       {/* FULLSCREEN LIGHTBOX POPUP MODAL FOR 100% UN-CROPPED FULL RESOLUTION SCREENSHOT */}
+      <AnimatePresence>
       {selectedScreenshot && (
-        <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200"
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md"
           onClick={() => setSelectedScreenshot(null)}
         >
-          <div 
+          <motion.div
+            initial={{ opacity: 0, scale: 0.92, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.94, y: 12 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 26 }}
             className="relative max-w-5xl w-full max-h-[90vh] bg-slate-900 border border-slate-700 rounded-3xl shadow-2xl p-4 sm:p-6 flex flex-col justify-between overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
@@ -522,9 +645,10 @@ export const ClientsSection = () => {
                 Click anywhere outside or X to close
               </span>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       )}
+      </AnimatePresence>
 
     </section>
   );

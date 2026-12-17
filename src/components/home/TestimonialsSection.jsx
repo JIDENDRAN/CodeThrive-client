@@ -1,58 +1,55 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { TESTIMONIALS } from '../../data/mockData';
 import { Star, ChevronLeft, ChevronRight, Quote, ShieldCheck } from 'lucide-react';
 
+const slideVariants = {
+  enter: (direction) => ({
+    opacity: 0,
+    x: direction > 0 ? 40 : -40,
+    scale: 0.97,
+  }),
+  center: {
+    opacity: 1,
+    x: 0,
+    scale: 1,
+    transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
+  },
+  exit: (direction) => ({
+    opacity: 0,
+    x: direction > 0 ? -40 : 40,
+    scale: 0.97,
+    transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] },
+  }),
+};
+
 export const TestimonialsSection = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isBlinking, setIsBlinking] = useState(false);
+  const [direction, setDirection] = useState(1);
 
   const handleNext = () => {
-    if (isBlinking) return;
-    setIsBlinking(true);
-    setTimeout(() => {
-      setCurrentIndex((prev) => (prev + 2) % TESTIMONIALS.length);
-      setTimeout(() => {
-        setIsBlinking(false);
-      }, 50);
-    }, 200);
+    setDirection(1);
+    setCurrentIndex((prev) => (prev + 2) % TESTIMONIALS.length);
   };
 
   const handlePrev = () => {
-    if (isBlinking) return;
-    setIsBlinking(true);
-    setTimeout(() => {
-      setCurrentIndex((prev) => (prev <= 1 ? TESTIMONIALS.length - 2 : prev - 2));
-      setTimeout(() => {
-        setIsBlinking(false);
-      }, 50);
-    }, 200);
+    setDirection(-1);
+    setCurrentIndex((prev) => (prev <= 1 ? TESTIMONIALS.length - 2 : prev - 2));
   };
 
   const handleSelect = (targetIndex) => {
-    if (isBlinking || targetIndex === currentIndex) return;
-    setIsBlinking(true);
-    setTimeout(() => {
-      setCurrentIndex(targetIndex);
-      setTimeout(() => {
-        setIsBlinking(false);
-      }, 50);
-    }, 200);
+    if (targetIndex === currentIndex) return;
+    setDirection(targetIndex > currentIndex ? 1 : -1);
+    setCurrentIndex(targetIndex);
   };
 
   useEffect(() => {
     const timer = setInterval(() => {
-      if (!isBlinking) {
-        setIsBlinking(true);
-        setTimeout(() => {
-          setCurrentIndex((prev) => (prev + 2) % TESTIMONIALS.length);
-          setTimeout(() => {
-            setIsBlinking(false);
-          }, 50);
-        }, 200);
-      }
+      setDirection(1);
+      setCurrentIndex((prev) => (prev + 2) % TESTIMONIALS.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, [isBlinking]);
+  }, []);
 
   return (
     <section className="py-12 sm:py-18 bg-gradient-to-br from-pink-100/70 via-rose-50 to-fuchsia-100/50 text-[#050B14] relative overflow-hidden select-none">
@@ -62,7 +59,13 @@ export const TestimonialsSection = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
         
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto space-y-2">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center max-w-2xl mx-auto space-y-2"
+        >
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pink-100 border border-pink-300 text-pink-800 text-xs font-black uppercase tracking-widest">
             <ShieldCheck className="w-3.5 h-3.5 text-pink-600" />
             Client Endorsements
@@ -73,20 +76,22 @@ export const TestimonialsSection = () => {
           <p className="text-slate-600 text-xs sm:text-sm font-semibold">
             Real feedback from executive leaders, founders, and enterprise technology directors.
           </p>
-        </div>
+        </motion.div>
 
         {/* 1. MOBILE VIEW: 1 Card per Slide */}
         <div className="block sm:hidden">
+          <AnimatePresence mode="wait" custom={direction}>
           {(() => {
             const testimonial = TESTIMONIALS[currentIndex % TESTIMONIALS.length];
             return (
-              <article
+              <motion.article
                 key={testimonial.id}
-                className={`relative rounded-3xl bg-white p-5 border border-pink-200/80 shadow-xl transition-all duration-300 max-w-md mx-auto flex flex-col justify-between transform ${
-                  isBlinking
-                    ? 'opacity-0 scale-95 blur-[3px]'
-                    : 'opacity-100 scale-100 blur-0'
-                }`}
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                className="relative rounded-3xl bg-white p-5 border border-pink-200/80 shadow-xl max-w-md mx-auto flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
@@ -125,24 +130,32 @@ export const TestimonialsSection = () => {
                     </p>
                   </div>
                 </div>
-              </article>
+              </motion.article>
             );
           })()}
+          </AnimatePresence>
         </div>
 
         {/* 2. DESKTOP & TABLET VIEW: 2 Cards per Slide Side-by-Side */}
-        <div className="hidden sm:grid sm:grid-cols-2 gap-6">
+        <AnimatePresence mode="wait" custom={direction}>
+        <motion.div
+          key={currentIndex}
+          custom={direction}
+          variants={slideVariants}
+          initial="enter"
+          animate="center"
+          exit="exit"
+          className="hidden sm:grid sm:grid-cols-2 gap-6"
+        >
           {[0, 1].map((offset) => {
             const testimonial = TESTIMONIALS[(currentIndex + offset) % TESTIMONIALS.length];
 
             return (
-              <article
+              <motion.article
                 key={`${testimonial.id}-${offset}`}
-                className={`relative rounded-3xl bg-white p-6 border border-pink-200/80 shadow-xl transition-all duration-300 flex flex-col justify-between transform ${
-                  isBlinking
-                    ? 'opacity-0 scale-95 blur-[3px]'
-                    : 'opacity-100 scale-100 blur-0'
-                }`}
+                whileHover={{ y: -4 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+                className="relative rounded-3xl bg-white p-6 border border-pink-200/80 shadow-xl flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
@@ -182,10 +195,11 @@ export const TestimonialsSection = () => {
                     </p>
                   </div>
                 </div>
-              </article>
+              </motion.article>
             );
           })}
-        </div>
+        </motion.div>
+        </AnimatePresence>
 
         {/* Carousel Navigation Controls & Dots (5 Dots for 5 Pages of 10 Total Reviews) */}
         <div className="flex items-center justify-center gap-4 pt-2">

@@ -1,5 +1,25 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, LayoutGrid, Smartphone, Cpu, Shield, Sparkles, Layout, X, CheckCircle2, Rocket } from 'lucide-react';
+
+const servicesGridVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.09,
+    },
+  },
+};
+
+const serviceCardVariants = {
+  hidden: { opacity: 0, y: 28, scale: 0.97 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+  },
+};
 
 export const ServicesSection = ({ setActiveTab }) => {
   const [selectedService, setSelectedService] = useState(null);
@@ -178,7 +198,12 @@ export const ServicesSection = ({ setActiveTab }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10 sm:space-y-12">
         
         {/* Top Header Section */}
-        <div>
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        >
           {/* SERVICES & EXPERTISE Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 text-[#0284C7] text-[10px] font-black tracking-widest uppercase border border-sky-300/80 shadow-lg backdrop-blur-md mb-4">
             <span className="w-2 h-2 rounded-full bg-[#0284c7] animate-pulse" />
@@ -195,15 +220,25 @@ export const ServicesSection = ({ setActiveTab }) => {
           <p className="mt-4 max-w-3xl text-sm sm:text-base font-black leading-relaxed text-slate-950">
             We work across the entire product lifecycle—from zero-to-one architectural scoping to high-concurrency cloud infrastructure and AI integration.
           </p>
-        </div>
+        </motion.div>
 
         {/* 6 Services Cards Grid (Glassmorphic Floating Cards over High-Res Skyscraper View) */}
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-7">
+        <motion.div
+          variants={servicesGridVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 'some' }}
+          className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-7"
+        >
           {services.map((s) => (
-            <div
+            <motion.div
               key={s.id}
+              variants={serviceCardVariants}
+              whileHover={{ y: -8, scale: 1.015 }}
+              whileTap={{ scale: 0.985 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 24 }}
               onClick={() => handleServiceClick(s)}
-              className="group bg-white/95 sm:bg-white/90 backdrop-blur-md hover:bg-white rounded-2xl sm:rounded-3xl border-2 border-slate-200/90 hover:border-sky-400 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between cursor-pointer hover:-translate-y-1.5 overflow-hidden"
+              className="group bg-white/95 sm:bg-white/90 backdrop-blur-md hover:bg-white rounded-2xl sm:rounded-3xl border-2 border-slate-200/90 hover:border-sky-400 shadow-xl hover:shadow-2xl transition-colors duration-300 flex flex-col justify-between cursor-pointer overflow-hidden"
             >
               <div>
                 
@@ -277,16 +312,31 @@ export const ServicesSection = ({ setActiveTab }) => {
 
               </div>
 
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
       </div>
 
       {/* Elaborate Content Modal Dialog */}
+      <AnimatePresence>
       {selectedService && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md animate-fade-in">
-          <div className="bg-white rounded-3xl border border-slate-200 max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-10 relative space-y-6">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          onClick={() => setSelectedService(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md"
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.92, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.94, y: 12 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 26 }}
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-3xl border border-slate-200 max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-10 relative space-y-6"
+          >
             
             {/* Close Button */}
             <button
@@ -391,9 +441,10 @@ export const ServicesSection = ({ setActiveTab }) => {
               </button>
             </div>
 
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       )}
+      </AnimatePresence>
 
     </section>
   );

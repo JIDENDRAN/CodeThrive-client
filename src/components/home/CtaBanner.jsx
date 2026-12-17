@@ -1,4 +1,22 @@
+import { motion } from 'framer-motion';
 import { Sparkles, ArrowRight, ShieldCheck, Zap, Clock, Rocket, MessageSquare } from 'lucide-react';
+
+const pillContainer = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.08, delayChildren: 0.15 },
+  },
+};
+
+const pillItem = {
+  hidden: { opacity: 0, y: 12, scale: 0.94 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { type: 'spring', stiffness: 320, damping: 22 },
+  },
+};
 
 export const CtaBanner = ({ setActiveTab, onBookConsultation }) => {
     return (<section className="relative overflow-hidden border-t border-slate-200 bg-gradient-to-br from-[#EEF2FF] via-[#F8FAFC] to-[#F1F5F9] py-5 sm:py-6">
@@ -8,7 +26,13 @@ export const CtaBanner = ({ setActiveTab, onBookConsultation }) => {
       <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] rounded-full bg-purple-300/30 blur-[120px] pointer-events-none animate-float-slow"/>
       <div className="absolute inset-0 bg-architectural-grid opacity-15 pointer-events-none"/>
 
-      <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <motion.div
+        initial={{ opacity: 0, y: 28, scale: 0.97 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 'some' }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8"
+      >
         
         {/* Colorful Flowing Gradient Outer Border Container */}
         <div className="relative rounded-[1.8rem] p-[2px] bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 shadow-[0_15px_45px_rgba(6,182,212,0.15)] animate-gradient-shift">
@@ -36,42 +60,60 @@ export const CtaBanner = ({ setActiveTab, onBookConsultation }) => {
             </p>
 
             {/* 4 Colourful Feature Pills Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 max-w-2xl mx-auto mb-2.5 sm:mb-4">
-              <div className="flex items-center justify-center gap-1 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-cyan-50/90 border border-cyan-200 text-cyan-950 text-[9.5px] sm:text-[11px] font-black shadow-xs">
+            <motion.div
+              variants={pillContainer}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 'some' }}
+              className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 max-w-2xl mx-auto mb-2.5 sm:mb-4"
+            >
+              <motion.div variants={pillItem} whileHover={{ y: -2, scale: 1.03 }} className="flex items-center justify-center gap-1 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-cyan-50/90 border border-cyan-200 text-cyan-950 text-[9.5px] sm:text-[11px] font-black shadow-xs">
                 <Rocket className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-cyan-600 shrink-0"/>
                 <span className="truncate">2-Wk MVP Sprints</span>
-              </div>
+              </motion.div>
 
-              <div className="flex items-center justify-center gap-1 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-purple-50/90 border border-purple-200 text-purple-950 text-[9.5px] sm:text-[11px] font-black shadow-xs">
+              <motion.div variants={pillItem} whileHover={{ y: -2, scale: 1.03 }} className="flex items-center justify-center gap-1 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-purple-50/90 border border-purple-200 text-purple-950 text-[9.5px] sm:text-[11px] font-black shadow-xs">
                 <ShieldCheck className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-purple-600 shrink-0"/>
                 <span className="truncate">Enterprise Security</span>
-              </div>
+              </motion.div>
 
-              <div className="flex items-center justify-center gap-1 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-emerald-50/90 border border-emerald-200 text-emerald-950 text-[9.5px] sm:text-[11px] font-black shadow-xs">
+              <motion.div variants={pillItem} whileHover={{ y: -2, scale: 1.03 }} className="flex items-center justify-center gap-1 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-emerald-50/90 border border-emerald-200 text-emerald-950 text-[9.5px] sm:text-[11px] font-black shadow-xs">
                 <Zap className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-emerald-600 shrink-0"/>
                 <span className="truncate">99.99% SLA Uptime</span>
-              </div>
+              </motion.div>
 
-              <div className="flex items-center justify-center gap-1 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-amber-50/90 border border-amber-200 text-amber-950 text-[9.5px] sm:text-[11px] font-black shadow-xs">
+              <motion.div variants={pillItem} whileHover={{ y: -2, scale: 1.03 }} className="flex items-center justify-center gap-1 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-amber-50/90 border border-amber-200 text-amber-950 text-[9.5px] sm:text-[11px] font-black shadow-xs">
                 <Clock className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-600 shrink-0"/>
                 <span className="truncate">24/7 Tech Lead Supp.</span>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
 
             {/* Colourful Interactive CTA Buttons */}
             <div className="flex flex-row items-center justify-center gap-2 sm:gap-3 mb-2 sm:mb-3">
-              <button onClick={onBookConsultation} className="px-3.5 py-2 sm:px-7 sm:py-3 rounded-full text-[11px] sm:text-sm font-black tracking-wide text-[#1A1205] bg-gradient-to-r from-[#F7E7A4] via-[#F2C75A] to-[#D39B2B] hover:from-[#F9E9B8] hover:via-[#F4D77A] hover:to-[#E0A62E] shadow-[0_0_15px_rgba(242,199,90,0.35)] hover:shadow-[0_0_30px_rgba(242,199,90,0.5)] transition-all duration-300 hover:scale-105 flex items-center gap-1 cursor-pointer">
+              <motion.button
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.96 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 22 }}
+                onClick={onBookConsultation}
+                className="px-3.5 py-2 sm:px-7 sm:py-3 rounded-full text-[11px] sm:text-sm font-black tracking-wide text-[#1A1205] bg-gradient-to-r from-[#F7E7A4] via-[#F2C75A] to-[#D39B2B] hover:from-[#F9E9B8] hover:via-[#F4D77A] hover:to-[#E0A62E] shadow-[0_0_15px_rgba(242,199,90,0.35)] hover:shadow-[0_0_30px_rgba(242,199,90,0.5)] flex items-center gap-1 cursor-pointer"
+              >
                 <span>Schedule Call</span>
                 <ArrowRight className="w-3.5 h-3.5"/>
-              </button>
+              </motion.button>
 
-              <button onClick={() => {
-            setActiveTab('contact');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }} className="px-3.5 py-2 sm:px-7 sm:py-3 rounded-full text-[11px] sm:text-sm font-black tracking-wide text-[#050B14] bg-white border border-slate-300 hover:border-cyan-500 hover:bg-cyan-50/50 transition-all duration-300 hover:scale-105 shadow-xs flex items-center gap-1 cursor-pointer">
+              <motion.button
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.96 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 22 }}
+                onClick={() => {
+                  setActiveTab('contact');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="px-3.5 py-2 sm:px-7 sm:py-3 rounded-full text-[11px] sm:text-sm font-black tracking-wide text-[#050B14] bg-white border border-slate-300 hover:border-cyan-500 hover:bg-cyan-50/50 shadow-xs flex items-center gap-1 cursor-pointer"
+              >
                 <MessageSquare className="w-3.5 h-3.5 text-cyan-600"/>
                 <span>Talk To Team</span>
-              </button>
+              </motion.button>
             </div>
 
             {/* Bottom Live Guarantee Bar */}
@@ -89,6 +131,6 @@ export const CtaBanner = ({ setActiveTab, onBookConsultation }) => {
           </div>
         </div>
 
-      </div>
+      </motion.div>
     </section>);
 };
